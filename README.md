@@ -28,45 +28,6 @@ I'm **Can Zhang (张灿)**, a master's student at Beijing University of Chemical
 
 ## Research engineering
 
-Across two research internships, I built a video agent training data platform, trained **7B–235B vision-language models**, and designed benchmarks to measure how agents use tools.
+At **Baidu**, I work on how video agents find evidence and remember what changes over time. I built tools for searching video and speech, along with a platform that verified about 260,000 training trajectories against execution logs. I also study how coding agents debug software by comparing runs with and without a hint about where the bug is.
 
-### Baidu · Long-video understanding and agent evaluation
-
-*Research Intern · Multimodal Pretraining · Feb 2026 – present*
-
-- **Video agent training data.** I independently built a platform that produced **about 260,000 verified multi-turn trajectories**, from task creation to release. I ran MCP video tools in isolated sandboxes, checked each trajectory against execution logs and reran affected tasks after detecting answer leakage.
-- **Long-video retrieval.** For [VESTA](https://arxiv.org/abs/2608.31005), I built three search strategies over a shared visual and speech index. The agent tracks timestamps and conflicting evidence to decide where to look next. Without additional training, it scored **50.3 on Video-MME-v2** and **68.7 on LVBench**.
-- **Efficient video inference.** I trained [RESUME](https://arxiv.org/abs/2609.39563) to update visual memory from motion vectors and residuals. It reduced **time to first token by 32.8%** and covered **about 7× as much video** as frame-by-frame encoding under the same token budget.
-- **Coding agent evaluation.** SWE-Craft success rates varied by **9.8 percentage points** across reruns. I designed paired tasks to isolate the cost of locating a bug. A single function-level hint cut exploration steps by **26.1%** and tool calls by **26.9%**. I reproduced the effect in two agent frameworks.
-
-<details>
-<summary>Keyframe selection, data quality and math evaluation</summary>
-
-- **Keyframe selection.** I segmented videos using optical flow and pixel differences, then selected complementary frames based on relevance, novelty and uncertainty.
-- **Data and evaluation.** I validated image and video datasets with sample replays, unit tests and visual checks. I integrated **2,818 College Math problems across seven topics** into ERNIE-Eval and fixed scoring errors caused by stalled SymPy simplification.
-
-</details>
-
-### China Telecom AI Research Institute · Multimodal training
-
-*Multimodal Pretraining · Oct 2025 – Jan 2026 · Outstanding Intern*
-
-- **Distributed training.** I built training pipelines for TeleMM-7B and Qwen3-VL at 30B and 235B. Comparing NCCL logs across ranks helped me resolve a communication hang. I completed **31,250 fine-tuning steps on 1 million examples** for the 235B model on **128 A800 GPUs across 16 nodes**.
-- **Reinforcement learning.** When GRPO reward and entropy collapsed together around step 125, I ran three controlled data experiments to isolate the cause. After the fix, the 7B model reached **88.7 on OCRBench** and **61.7 on MMStar** at step 200.
-
-<details>
-<summary>Domain adaptation and multimodal reasoning data</summary>
-
-- **Urban inspection.** I fine-tuned RBDash-v2-7B with LoRA on about 7,000 examples across seven categories. I mapped free-form predictions to per-class confusion matrices and measured **over 85% overall detection accuracy** on the test set.
-- **Reasoning data.** For **1.1 million candidate examples**, I designed a workflow for selecting hard cases, generating reasoning traces, filtering duplicates and checking consistency. I measured generation time at roughly 20 seconds per example with a 235B model and estimated the cost of scaling production.
-
-</details>
-
-### Research projects · Video agent memory and edge–cloud inference
-
-- **Learning to use evidence.** I paired short-term visual memory with searchable event summaries and speech. Rewarding the agent for retrieving and using evidence raised its **tool-use rate from 3.07% to 99.80%**.
-- **Bandwidth-limited video reasoning.** I designed a protocol for an edge device to send only question-relevant evidence to the cloud. It averaged **54.2% accuracy across four long-video benchmarks**, 3.9 points above a cascade and 4.5 points above edge-only inference.
-
-[Explore the research demos](https://aub123.github.io/aub123/#story) · [View my engineering experience](https://aub123.github.io/aub123/#experience)
-
-**Tools** &nbsp; Python · PyTorch · Megatron · verl · Ray · MS-Swift · Docker
+At **TeleAI** (China Telecom AI Research Institute), I built systems for pretraining and fine-tuning vision-language models across multiple machines. When a 235B training run stalled, I compared logs across GPUs to trace the communication failure. I also used controlled experiments to diagnose instability during reinforcement learning and adapted a model to spot violations in urban inspection footage.
