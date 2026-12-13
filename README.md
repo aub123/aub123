@@ -28,7 +28,8 @@ I'm **Can Zhang (张灿)**, a master's student at Beijing University of Chemical
 
 ## Research engineering
 
-- **Baidu** · I work on streaming video agents. I built a pipeline that runs video tools in isolated environments and checks each training trajectory against execution logs.
-- **China Telecom AI Research Institute** · I worked on multimodal pretraining, supervised fine-tuning and GRPO. For distributed training, I traced stalled collective operations across nodes and brought the training run to completion.
+- **Baidu · Video agents** — I built a data pipeline that generated about **260,000 verified multi-turn trajectories**. It runs video tools in isolated environments and checks each trajectory against execution logs.
+- **Baidu · Video inference** — My work on RESUME reduced **time to first token by 32.8%**. Under the same token budget, the model covered about seven times as much video as frame-by-frame encoding.
+- **China Telecom AI Research Institute** — I diagnosed stalled collective operations across nodes and completed supervised fine-tuning of a **235B** multimodal model on **128 A800 GPUs**.
 
 **Tools** &nbsp; Python · PyTorch · Megatron · verl · Ray · MS-Swift · Docker
